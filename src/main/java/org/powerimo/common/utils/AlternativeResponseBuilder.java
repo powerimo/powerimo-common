@@ -53,7 +53,7 @@ public class AlternativeResponseBuilder {
     }
 
     public AlternativeResponseBuilder path(HttpServletRequest request) {
-        this.path = request.getRequestURI();
+        this.path = request != null ? request.getRequestURI() : null;
         return this;
     }
 
