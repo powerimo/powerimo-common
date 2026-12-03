@@ -35,6 +35,14 @@ class PowerimoCommonApplicationTests {
     }
 
     @Test
+    void testResponseBuilderNullRequest() {
+        var r = AlternativeResponseBuilder.builder()
+                .path((jakarta.servlet.http.HttpServletRequest) null)
+                .buildEnvelope();
+        Assertions.assertNull(r.getPath());
+    }
+
+    @Test
     void strToIntConvert() {
         var d1 = Utils.stringToIntegerDef("120", 0);
         Assertions.assertEquals(120, d1);
@@ -138,20 +146,22 @@ class PowerimoCommonApplicationTests {
         Assertions.assertFalse(Utils.compareValue(UUID.randomUUID(), UUID.randomUUID()));
         Assertions.assertTrue(Utils.compareValue("aaa", "aaa"));
         Assertions.assertFalse(Utils.compareValue("aaa", "bbb"));
+        Assertions.assertFalse(Utils.compareValue(null, "a"));
+        Assertions.assertFalse(Utils.compareValue("b", null));
     }
 
     @Test
     void formatDurationTest() {
-        var d1 = Instant.now().minus(1, ChronoUnit.HOURS).minus(3, ChronoUnit.SECONDS);
         var d2 = Instant.now();
+        var d1 = d2.minus(1, ChronoUnit.HOURS).minus(3, ChronoUnit.SECONDS);
         var dur = Duration.between(d1, d2);
         Assertions.assertTrue(DateUtils.formatDuration(dur).startsWith("3603"));
     }
 
     @Test
     void formatDurationTest2() {
-        var d1 = LocalDateTime.now().minusSeconds(10);
         var d2 = LocalDateTime.now();
+        var d1 = d2.minusSeconds(10);
         Assertions.assertTrue(DateUtils.formatDuration(d1, d2).startsWith("10"));
     }
 }
